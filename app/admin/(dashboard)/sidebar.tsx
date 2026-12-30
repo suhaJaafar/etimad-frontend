@@ -8,13 +8,13 @@ import { useSession } from "./session";
 
 /** Every page of the لوحة and the permission that shows it. */
 const LINKS = [
-  { href: "/", label: "الرئيسية", permission: "dashboard.view" },
-  { href: "/applications", label: "الطلبات", permission: "applications.view" },
-  { href: "/inspections", label: "الكشوفات الموقعية", permission: "inspections.view" },
-  { href: "/document-types", label: "المستمسكات", permission: "document_types.view" },
-  { href: "/admins", label: "فريق العمل", permission: "admins.view" },
-  { href: "/users", label: "المتقدمون", permission: "users.view" },
-  { href: "/roles", label: "الأدوار والصلاحيات", permission: "roles.view" },
+  { href: "/admin", label: "الرئيسية", permission: "dashboard.view" },
+  { href: "/admin/applications", label: "الطلبات", permission: "applications.view" },
+  { href: "/admin/inspections", label: "الكشوفات الموقعية", permission: "inspections.view" },
+  { href: "/admin/document-types", label: "المستمسكات", permission: "document_types.view" },
+  { href: "/admin/admins", label: "فريق العمل", permission: "admins.view" },
+  { href: "/admin/users", label: "المتقدمون", permission: "users.view" },
+  { href: "/admin/roles", label: "الأدوار والصلاحيات", permission: "roles.view" },
 ];
 
 export default function Sidebar() {
@@ -26,7 +26,7 @@ export default function Sidebar() {
   async function logout() {
     setLeaving(true);
     await api.logout();
-    router.replace("/login");
+    router.replace("/admin/login");
   }
 
   return (
@@ -38,7 +38,7 @@ export default function Sidebar() {
 
       <nav className="flex flex-1 flex-col gap-1 p-3">
         {LINKS.filter((link) => can(link.permission)).map((link) => {
-          const active = pathname === link.href || (link.href !== "/" && pathname.startsWith(`${link.href}/`));
+          const active = pathname === link.href || (link.href !== "/admin" && pathname.startsWith(`${link.href}/`));
 
           return (
             <Link

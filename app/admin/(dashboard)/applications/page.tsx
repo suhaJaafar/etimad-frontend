@@ -232,7 +232,7 @@ function Row({ application }: { application: ApplicationRow }) {
     <tr className="border-t border-zinc-100 align-top">
       <td className="px-4 py-3 text-zinc-500">{application.id}</td>
       <td className="px-4 py-3">
-        <Link href={`/applications/${application.id}`} className="font-medium text-teal-800 hover:underline">
+        <Link href={`/admin/applications/${application.id}`} className="font-medium text-teal-800 hover:underline">
           {application.name}
         </Link>
         <p className="mt-0.5 text-xs text-zinc-500">{application.owner_name}</p>
@@ -311,7 +311,7 @@ function Applications() {
     if (page > 1) next.set("page", String(page));
 
     const search = next.toString();
-    router.push(`/applications${search && `?${search}`}`, { scroll: false });
+    router.push(`/admin/applications${search && `?${search}`}`, { scroll: false });
   }
 
   const counts = list?.counts;

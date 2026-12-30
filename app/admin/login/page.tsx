@@ -18,7 +18,7 @@ export default function LoginPage() {
 
     try {
       await api.login(email, password);
-      router.replace("/");
+      router.replace("/admin");
     } catch (caught) {
       setError(caught instanceof ApiError ? caught : new ApiError(0, "حدث خطأ غير متوقع."));
       setSubmitting(false);

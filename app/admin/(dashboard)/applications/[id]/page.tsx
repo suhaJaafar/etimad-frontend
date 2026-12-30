@@ -187,7 +187,7 @@ export default function ApplicationPage() {
 
   return (
     <div>
-      <Link href="/applications" className="text-sm text-teal-800 hover:underline">
+      <Link href="/admin/applications" className="text-sm text-teal-800 hover:underline">
         → الطلبات
       </Link>
       <Details key={id} id={id} />

@@ -1,11 +1,11 @@
 /**
  * The one client for the Etimad staff API (/api/admin), signed with the JWT kept in this browser.
- * The token is valid for 60 minutes and is never refreshed, so any 401 ends the session and goes to /login.
+ * The token is valid for 60 minutes and is never refreshed, so any 401 ends the session and goes to /admin/login.
  */
 
 const BASE_URL = `${process.env.NEXT_PUBLIC_API_URL ?? ""}/admin`;
-const TOKEN_KEY = "etimad.token";
-const ACCOUNT_KEY = "etimad.account";
+const TOKEN_KEY = "etimad.admin.token";
+const ACCOUNT_KEY = "etimad.admin.account";
 
 export type Account = {
   id: number;
@@ -302,7 +302,7 @@ async function request<T>(path: string, { method = "GET", body, auth = true }: O
   if (auth && response.status === 401) {
     clearSession();
     // A full load, so nothing of the ended session is left behind.
-    if (typeof window !== "undefined") window.location.replace(new URL("/login", window.location.origin));
+    if (typeof window !== "undefined") window.location.replace(new URL("/admin/login", window.location.origin));
 
     throw new ApiError(401, "انتهت الجلسة، سجّل الدخول من جديد.");
   }

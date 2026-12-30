@@ -10,13 +10,13 @@ import Sidebar from "./sidebar";
  * The pages behind the sign-in: no token means /login, and the account and its permissions are loaded once here so every page
  * and button can hide what this staff member can't do. A 401 anywhere also lands on /login (see lib/api.ts).
  */
-export default function DashboardLayout({ children }: LayoutProps<"/">) {
+export default function DashboardLayout({ children }: LayoutProps<"/admin">) {
   const router = useRouter();
   const [loaded, setLoaded] = useState<{ account: Account | null; permissions: string[] } | null>(null);
 
   useEffect(() => {
     if (!getToken()) {
-      router.replace("/login");
+      router.replace("/admin/login");
 
       return;
     }

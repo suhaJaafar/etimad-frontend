@@ -76,7 +76,7 @@ function Inspections() {
     if (nextPage > 1) url.set("page", String(nextPage));
 
     const search = url.toString();
-    router.push(`/inspections${search && `?${search}`}`, { scroll: false });
+    router.push(`/admin/inspections${search && `?${search}`}`, { scroll: false });
   }
 
   function apply(event: React.FormEvent<HTMLFormElement>) {
@@ -219,7 +219,7 @@ function Inspections() {
                   <td className="px-4 py-3">
                     {can("applications.view") ? (
                       <Link
-                        href={`/applications/${application.id}`}
+                        href={`/admin/applications/${application.id}`}
                         className="font-medium text-teal-800 hover:underline"
                       >
                         {application.name}
@@ -267,7 +267,7 @@ function Inspections() {
                       {/* The photos and the report are on the application's page. */}
                       {reports(visit) && can("applications.view") && (
                         <Link
-                          href={`/applications/${application.id}`}
+                          href={`/admin/applications/${application.id}`}
                           className="whitespace-nowrap text-xs text-teal-800 hover:underline"
                         >
                           تقديم التقرير
